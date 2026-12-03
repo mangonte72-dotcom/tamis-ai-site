@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moise Mayend Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  professionnel, confiant, sobre : un consultant qui protège et construit
+   IDEA   le tamis : un maillage qui retient les risques et laisse passer la valeur
+   PICTURE grand tamis réseau en SVG : flux de données qui le traversent, risques rouges arrêtés, signal bleu en sortie
+   COLOUR nuit marine #0a1a33 (marque LinkedIn), bleu signal #3d8bff, blanc, rouge risque #ff4d6d
+   TYPE   Manrope 800 titres + Inter texte
+   LAYOUT bande marine plein écran : titre et photo en haut, tamis en dessous sur toute la largeur ; mobile empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07111f);--ink:light-dark(#0b1830,#e8eef8);--soft:light-dark(#4a5873,#a3b1c8);--line:light-dark(#dfe5ef,#1c2b44);--card:light-dark(#f3f6fb,#0d1a2e);--navy:#0a1a33;--blue:#3d8bff;--blue2:light-dark(#1f6fe5,#6aa8ff);--risk:#ff4d6d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:12px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 18px Manrope,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:#c9d6ee}
+nav ul a:hover{color:#fff;background:#ffffff14}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#3d8bff" stroke-width="2.5"/><path d="M6 11h16M5 15h18M7 19h14" stroke="#fff" stroke-width="1.6"/></svg>Tamis AI Solutions</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero h1 span{display:block;font-size:.5em;font-weight:500;color:#9fb6da;margin-top:14px;letter-spacing:-.01em}
+.hero p{color:#c9d6ee;max-width:58ch;font-size:17px;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b1{background:var(--blue);color:#fff}.b1:hover{background:#2f78ea}
+.b2{border-color:#ffffff55;color:#fff}.b2:hover{background:#ffffff12}
+.who{position:relative;width:clamp(150px,18vw,220px);aspect-ratio:1}
+.who img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--navy);box-shadow:0 0 0 3px var(--blue);position:relative}
+.who .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#fff;color:var(--navy);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.who .tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:7px;vertical-align:1px}
+.sieve{position:relative;height:clamp(240px,30vw,330px);margin-top:clamp(28px,4vw,48px)}
+.sieve svg{position:absolute;inset:0;width:100%;height:100%}
+.sieve svg text{font:600 13px Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#c9d6ee;padding-bottom:22px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+@media(max-width:600px){.hero .top{grid-template-columns:1fr}.who{order:-1;width:140px}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Moise Mayend<span>Prévention HSE · Cybersécurité · Intelligence artificielle</span></h1>
+        <p>Je conçois des solutions d'intelligence artificielle sur mesure pour les PME et les organismes : agents IA, automatisation, IA générative et modèles prédictifs. Je réunis trois expertises rarement associées, la prévention HSE, la cybersécurité et l'IA, pour construire des systèmes utiles, sûrs et conformes.</p>
+        <div class="cta">
+          <a class="btn b1" href="https://calendly.com/mangonte72/30min">Réserver un appel de 30 min</a>
+          <a class="btn b2" href="#realisations">Voir mes réalisations</a>
+        </div>
+      </div>
+      <div class="who">
+        <img src="data:image/jpeg;base64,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" alt="Portrait de Moise Mayend">
+        <span class="tag">Disponible en freelance</span>
+      </div>
+    </div>
+    <div class="sieve" id="sieve" role="img" aria-label="Illustration : un tamis qui retient les risques et laisse passer les données utiles"><svg id="sv"></svg></div>
+    <div class="legend">
+      <span><i style="background:#3d8bff"></i>Données et processus de l'entreprise</span>
+      <span><i style="background:#ff4d6d"></i>Risques retenus : fuites, erreurs, non-conformité</span>
+      <span><i style="background:#fff"></i>Valeur livrée : automatisation, décisions, gains de temps</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.facts{border-bottom:1px solid var(--line);padding-block:28px}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px}
+.facts b{display:block;font:800 22px Manrope,sans-serif;color:var(--blue2)}
+.facts span{font-size:15px;color:var(--soft)}
+</style>
+<style>
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.venn{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.venn text{font:700 15px Manrope,sans-serif;fill:var(--ink)}
+.tr{display:grid;gap:14px;margin-top:22px}
+.tr div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px;align-items:start}
+.tr i{width:14px;height:14px;border-radius:50%;margin-top:6px}
+.tr b{font-family:Manrope,sans-serif}
+.tr span{display:block;color:var(--soft);font-size:15.5px}
+.punch{margin-top:22px;padding:16px 18px;border-left:4px solid var(--blue);background:var(--card);border-radius:0 12px 12px 0;font-weight:600}
+@media(max-width:760px){.trio{grid-template-columns:1fr}}
+</style>
+<section class="band" id="valeur" style="border-bottom:1px solid var(--line)">
+  <div class="wrap trio">
+    <svg class="venn" viewBox="0 0 420 380" role="img" aria-label="Trois expertises réunies : prévention HSE, cybersécurité, intelligence artificielle">
+      <circle cx="150" cy="140" r="110" fill="#ffb547" fill-opacity=".55"/>
+      <circle cx="270" cy="140" r="110" fill="#ff4d6d" fill-opacity=".5"/>
+      <circle cx="210" cy="245" r="110" fill="#3d8bff" fill-opacity=".55"/>
+      <text x="100" y="110" text-anchor="middle">Prévention</text><text x="100" y="130" text-anchor="middle">HSE</text>
+      <text x="320" y="120" text-anchor="middle">Cybersécurité</text>
+      <text x="210" y="320" text-anchor="middle">Intelligence</text><text x="210" y="340" text-anchor="middle">artificielle</text>
+      <circle cx="210" cy="178" r="26" fill="#0a1a33"/><text x="210" y="184" text-anchor="middle" style="fill:#fff;font-size:13px">Moi</text>
+    </svg>
+    <div>
+      <h2>Trois expertises rarement réunies</h2>
+      <p class="lead">Je combine la prévention des risques sur le terrain, la protection des systèmes d'information et la conception de solutions d'IA. Peu de profils maîtrisent les trois.</p>
+      <div class="tr">
+        <div><i style="background:#ffb547"></i><p style="margin:0"><b>Prévention HSE</b><span>10 ans de coordination HSE sur des sites pétrochimiques et dans l'enseignement : je connais les réalités du terrain.</span></p></div>
+        <div><i style="background:#ff4d6d"></i><p style="margin:0"><b>Cybersécurité</b><span>Master en cybersécurité, analyste GRC et administrateur Linux : vos données et vos outils restent protégés.</span></p></div>
+        <div><i style="background:#3d8bff"></i><p style="margin:0"><b>Intelligence artificielle</b><span>Développeur IA, en formation Architecture IA (Bac+5) : agents, automatisation, IA générative et prédiction.</span></p></div>
+      </div>
+      <p class="punch">Résultat : une IA utile, sécurisée dès la conception et pensée pour réduire les risques réels de votre activité.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band facts" aria-label="En bref">
+  <div class="wrap">
+    <div><b>Master of Science</b><span>en cybersécurité, Thomas College (États-Unis)</span></div>
+    <div><b>15 ans de terrain</b><span>HSE, administration Linux et GRC, aux États-Unis</span></div>
+    <div><b>Architecture IA</b><span>Titre RNCP Bac+5 en cours, Simplon Île-de-France</span></div>
+    <div><b>Île-de-France</b><span>Missions partout en France, sur site ou à distance</span></div>
+  </div>
+</section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px}
+.svc svg{grid-row:span 3}
+.svc p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
+.svc ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.offer{margin-top:18px;background:var(--navy);color:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.offer p{margin:8px 0 0;color:#c9d6ee}
+@media(max-width:760px){.grid4{grid-template-columns:1fr}.offer{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Ce que je fais pour vous</h2>
+    <p class="lead">Des projets IA pensés pour un besoin métier concret, sécurisés dès la conception.</p>
+    <div class="grid4">
+      <article class="svc">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#3d8bff"/><circle cx="16" cy="26" r="5" fill="#fff"/><circle cx="36" cy="16" r="5" fill="#fff"/><circle cx="36" cy="36" r="5" fill="#fff"/><path d="M20 24l12-6M20 28l12 6" stroke="#fff" stroke-width="2.4"/></svg>
+        <h3>Agents IA et automatisation</h3>
+        <p>Agents qui traitent les e-mails, les demandes clients ou les documents, et workflows automatisés entre vos outils.</p>
+        <ul><li>n8n</li><li>Chatbots 24/7</li><li>Accueil téléphonique IA</li></ul>
+      </article>
+      <article class="svc">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#0a1a33"/><path d="M14 18h24M14 26h18M14 34h22" stroke="#6aa8ff" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="34" r="4" fill="#ff4d6d"/></svg>
+        <h3>IA générative et LLM</h3>
+        <p>Assistants sur vos propres documents, rédaction assistée, recherche interne, avec maîtrise des données sensibles.</p>
+        <ul><li>RAG</li><li>Assistants métier</li><li>Protection des données</li></ul>
+      </article>
+      <article class="svc">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#3d8bff"/><path d="M12 38l9-10 7 5 12-15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="18" r="3.5" fill="#fff"/></svg>
+        <h3>Machine learning et prédiction</h3>
+        <p>Modèles qui anticipent : risques d'accident, demande, anomalies, priorisation des actions.</p>
+        <ul><li>Python</li><li>Tableaux de bord</li><li>Détection d'anomalies</li></ul>
+      </article>
+      <article class="svc">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#0a1a33"/><path d="M26 11l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="none" stroke="#6aa8ff" stroke-width="3"/><path d="M20 26l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Stratégie IA et cybersécurité</h3>
+        <p>Études de faisabilité, choix des outils, analyse des risques et conformité (RGPD, gouvernance des données).</p>
+        <ul><li>Audit GRC</li><li>Feuille de route IA</li><li>RGPD</li></ul>
+      </article>
+    </div>
+    <div class="offer">
+      <div>
+        <h3>Diagnostic Sécurité &amp; IA</h3>
+        <p>Un premier échange pour repérer où l'IA peut vous faire gagner du temps, et quels risques numériques traiter en priorité.</p>
+      </div>
+      <a class="btn b1" href="https://calendly.com/mangonte72/30min">Demander un diagnostic</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--card);border-block:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:36px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.feat p{color:var(--soft);margin:12px 0 0}
+.feat ul{margin:16px 0 0;padding-left:20px}.feat li{margin:6px 0}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--blue2);margin-bottom:10px}
+.phone{background:var(--navy);border-radius:18px;padding:16px;color:#fff}
+.phone .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#ffffff0d;margin-top:8px;font-size:14px}
+.lv{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.hi{background:#ff4d6d;color:#fff}.md{background:#ffb547;color:#1a1200}.lo{background:#22c55e;color:#04210f}
+.mock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.mk{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mk svg{display:block;width:100%;height:auto}
+.mk div{padding:18px 20px 22px}
+.mk p{color:var(--soft);font-size:15px;margin:8px 0 0}
+.note{font-size:13px;color:var(--soft);margin:16px 0 0}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.mock{grid-template-columns:1fr}}
+</style>
+<section class="band work" id="realisations">
+  <div class="wrap">
+    <h2>Réalisations</h2>
+    <p class="lead">Un produit conçu de A à Z, et des maquettes complètes réalisées pour des entreprises d'Île-de-France.</p>
+
+    <article class="feat">
+      <div>
+        <span class="chip">Produit · Prévention des accidents du travail</span>
+        <h3 style="font-size:28px">TamisVigie</h3>
+        <p>Application web de maîtrise des risques d'accident au travail. Elle s'adapte au secteur d'activité de chaque entreprise (industrie, pétrochimie, BTP, services…) et aide les équipes HSE à repérer, suivre et traiter les dangers.</p>
+        <ul>
+          <li>Signalement des situations dangereuses et suivi des actions</li>
+          <li>Paramétrage par secteur d'activité</li>
+          <li>Notifications e-mail, comptes sécurisés, base de données Supabase</li>
+          <li>Accès par QR code sur affiche, directement sur le terrain</li>
+        </ul>
+      </div>
+      <div class="phone" aria-label="Aperçu de l'application TamisVigie">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700"><span>TamisVigie</span><span style="font-size:13px;color:#9fb6da;font-weight:500">Site · Atelier B</span></div>
+        <div class="row"><span>Fuite d'huile près de la presse 3</span><span class="lv hi">Élevé</span></div>
+        <div class="row"><span>Garde-corps à remplacer, quai 2</span><span class="lv md">Moyen</span></div>
+        <div class="row"><span>Extincteur à vérifier, entrée nord</span><span class="lv md">Moyen</span></div>
+        <div class="row"><span>Balisage allée piétonne effacé</span><span class="lv lo">Faible</span></div>
+        <div style="font-size:12px;color:#9fb6da;margin-top:12px">Aperçu illustratif, données d'exemple</div>
+      </div>
+    </article>
+
+    <div class="mock">
+      <article class="mk">
+        <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#e8f3fb"/><rect x="22" y="20" width="276" height="150" rx="10" fill="#fff"/><rect x="22" y="20" width="276" height="22" rx="10" fill="#0e7490"/><rect x="40" y="58" width="120" height="12" rx="6" fill="#0b3b4f"/><rect x="40" y="78" width="90" height="8" rx="4" fill="#9ac7d6"/><rect x="40" y="98" width="64" height="22" rx="11" fill="#0e7490"/><circle cx="232" cy="104" r="40" fill="#cfeaf3"/><path d="M216 88c6-6 26-6 32 0 4 10 0 22-6 34-3 6-6 2-8-8-2 10-5 14-8 8-6-12-10-24-10-34z" fill="#fff" stroke="#0e7490" stroke-width="3"/><rect x="250" y="130" width="40" height="26" rx="8" fill="#3d8bff"/><path d="M258 140h24M258 147h14" stroke="#fff" stroke-width="2.4"/></svg>
+        <div><span class="chip">Maquette · Santé</span><h3>Centre dentaire, Paris 19e</h3><p>Site premium animé, assistant de réponse 24/7 et standard téléphonique IA qui prend le relais quand l'accueil est occupé.</p></div>
+      </article>
+      <article class="mk">
+        <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#2a160d"/><circle cx="160" cy="120" r="70" fill="#b4541f"/><circle cx="160" cy="120" r="52" fill="#f4e4c9"/><circle cx="142" cy="108" r="12" fill="#d9822b"/><circle cx="174" cy="104" r="9" fill="#5f8f3a"/><circle cx="168" cy="132" r="13" fill="#9c2f1e"/><circle cx="140" cy="136" r="8" fill="#e9b949"/><path d="M0 26h320" stroke="#e9b949" stroke-width="6" stroke-dasharray="14 8"/><rect x="24" y="44" width="84" height="10" rx="5" fill="#e9b949"/><rect x="24" y="62" width="60" height="7" rx="3.5" fill="#f4e4c9" opacity=".6"/></svg>
+        <div><span class="chip">Maquette · Restauration</span><h3>Restaurant afro-européen</h3><p>Site immersif aux animations GSAP, carte, réservation et chatbot de démonstration pour répondre aux clients.</p></div>
+      </article>
+      <article class="mk">
+        <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#0b1f3a"/><g fill="none" stroke="#3d8bff" stroke-width="2.5"><path d="M160 150V70"/><path d="M140 80a28 28 0 0 1 40 0" opacity=".9"/><path d="M126 66a48 48 0 0 1 68 0" opacity=".6"/><path d="M112 52a68 68 0 0 1 96 0" opacity=".35"/></g><path d="M146 150l14-80 14 80z" fill="#16335c" stroke="#6aa8ff" stroke-width="2"/><circle cx="160" cy="70" r="6" fill="#ff4d6d"/><rect x="24" y="24" width="76" height="10" rx="5" fill="#fff"/><rect x="24" y="42" width="52" height="7" rx="3.5" fill="#6aa8ff"/></svg>
+        <div><span class="chip">Maquette · Télécoms</span><h3>Opérateur télécom, Val-de-Marne</h3><p>Site vitrine professionnel très animé (GSAP, ScrollTrigger) présentant offres, services et prise de contact.</p></div>
+      </article>
+    </div>
+    <p class="note">Les maquettes ont été conçues pour présenter une proposition à des entreprises ; les noms des structures ne sont pas affichés.</p>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.tl h3{font-size:18px;color:var(--blue2);margin-bottom:8px}
+.it{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.it time{font-weight:600;font-size:14px;color:var(--soft);white-space:nowrap}
+.it b{display:block;font-family:Manrope,sans-serif}
+.it span{color:var(--soft);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skills li{list-style:none;font-size:14px;padding:6px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:760px){.tl{grid-template-columns:1fr}.it{grid-template-columns:92px minmax(0,1fr)}}
+</style>
+<section class="band" id="parcours">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <p class="lead">La rigueur de la gestion des risques, appliquée à l'intelligence artificielle.</p>
+    <div class="tl">
+      <div>
+        <h3>Expérience</h3>
+        <div class="it"><time>2023 – 2025</time><div><b>Analyste GRC</b><span>Dispocare Limited, États-Unis · gouvernance, risques et conformité</span></div></div>
+        <div class="it"><time>2021 – 2022</time><div><b>Administrateur systèmes Linux</b><span>Data Center Group, États-Unis</span></div></div>
+        <div class="it"><time>2010 – 2020</time><div><b>Coordinateur HSE</b><span>Administration Plus USA · sites pétrochimiques du secteur de l'énergie et établissements d'enseignement</span></div></div>
+        <div class="it"><time>Depuis 2026</time><div><b>Fondateur, Tamis AI Solutions</b><span>Conseil et développement IA pour PME et organismes</span></div></div>
+      </div>
+      <div>
+        <h3>Formation</h3>
+        <div class="it"><time>2026 – 2028</time><div><b>Développeur IA en alternance</b><span>Simplon Île-de-France · titre RNCP Architecture IA (Bac+5)</span></div></div>
+        <div class="it"><time>2023 – 2024</time><div><b>Master of Science en cybersécurité</b><span>Thomas College, États-Unis</span></div></div>
+        <h3 style="margin-top:28px">Compétences</h3>
+        <ul class="skills" style="padding:0">
+          <li>Python</li><li>LLM et RAG</li><li>Agents IA</li><li>n8n</li><li>Supabase</li><li>JavaScript</li><li>Linux</li><li>Cybersécurité</li><li>GRC et conformité</li><li>RGPD</li><li>HSE</li><li>Anglais et français</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
+.st{padding:0 20px 0 0;position:relative}
+.st .dot{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 18px Manrope,sans-serif;position:relative;z-index:1}
+.st::before{content:"";position:absolute;left:44px;right:0;top:21px;height:2px;background:var(--line)}
+.st:last-child::before{display:none}
+.st h3{margin-top:16px;font-size:18px}
+.st p{color:var(--soft);font-size:15px;margin:6px 0 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:22px}.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;padding:0}.st::before{display:none}.st h3{margin-top:8px}.st p{grid-column:2}}
+</style>
+<section class="band" id="methode" style="padding-top:0">
+  <div class="wrap">
+    <h2>Comment je travaille</h2>
+    <div class="steps">
+      <div class="st"><span class="dot">1</span><h3>Diagnostic</h3><p>Comprendre vos processus, vos données et vos risques.</p></div>
+      <div class="st"><span class="dot">2</span><h3>Prototype</h3><p>Une première version testable rapidement, sur un cas réel.</p></div>
+      <div class="st"><span class="dot">3</span><h3>Déploiement sécurisé</h3><p>Mise en production avec contrôle des accès et des données.</p></div>
+      <div class="st"><span class="dot">4</span><h3>Suivi</h3><p>Formation des équipes, mesures et améliorations continues.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact p{color:#c9d6ee;margin:14px 0 0;max-width:52ch}
+.cl{display:grid;gap:12px}
+.cl div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:12px;padding:14px 16px}
+.cl small{display:block;color:#9fb6da;font-size:13px}
+.cl a,.cl span{font-weight:600;overflow-wrap:anywhere}
+.cp{margin-left:8px;font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:1px solid #ffffff44;border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
+.cp:focus-visible{outline:2px solid var(--blue)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Parlons de votre projet</h2>
+      <p>Vous avez une tâche répétitive à automatiser, des données à valoriser ou un doute sur la sécurité de vos outils ? Réservez un appel de 30 minutes, sans engagement.</p>
+      <div class="cta">
+        <a class="btn b1" href="https://calendly.com/mangonte72/30min">Réserver un appel</a>
+        <a class="btn b2" href="https://thetamisaiconsulting.com">Site de l'agence</a>
+      </div>
+    </div>
+    <div class="cl">
+      <div><small>E-mail</small><span id="mail">moise@thetamisaiconsulting.com</span><button class="cp" id="cpm" type="button">Copier</button></div>
+      <div><small>Rendez-vous</small><a href="https://calendly.com/mangonte72/30min">calendly.com/mangonte72/30min</a></div>
+      <div><small>Agence</small><a href="https://thetamisaiconsulting.com">thetamisaiconsulting.com</a></div>
+      <div><small>Zone</small><span>Île-de-France · missions dans toute la France et à l'international</span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Moise Mayend · Tamis AI Solutions</span><span>Également présent sur LinkedIn, Malt et Upwork</span></div></footer>
+
+<script>
+{
+const s=document.getElementById('sv');
+let t0=performance.now(),raf=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const parts=Array.from({length:46},(_,i)=>({y:rnd(),sp:.05+rnd()*.06,off:rnd(),bad:i%4===0}));
+const draw=now=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const cx=W*(W<520?.5:.55),cy=H*.5,rx=Math.min(W*.09,70),ry=H*.42;
+  const t=((now||t0)-t0)/1000;
+  let g='<defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#3d8bff" stop-opacity="0"/><stop offset="1" stop-color="#3d8bff" stop-opacity=".35"/></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  g+=`<rect x="0" y="${cy-ry}" width="${cx}" height="${ry*2}" fill="url(#gf)"/>`;
+  g+=`<rect x="${cx}" y="${cy-ry*.35}" width="${W-cx}" height="${ry*.7}" fill="url(#go)" opacity=".25"/>`;
+  for(let i=0;i<6;i++){const y=cy-ry*.3+i*ry*.12;g+=`<path d="M${cx+rx*.6} ${y}C${cx+W*.15} ${y},${cx+W*.2} ${cy},${W} ${cy+(i-2.5)*4}" stroke="#fff" stroke-opacity=".35" fill="none"/>`}
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#0f2547" stroke="#3d8bff" stroke-width="3"/>`;
+  for(let k=-6;k<=6;k++){const y=cy+k*ry/7,w=rx*Math.sqrt(Math.max(0,1-(k/7)**2));g+=`<line x1="${cx-w}" y1="${y}" x2="${cx+w}" y2="${y}" stroke="#3d8bff" stroke-opacity=".45"/>`}
+  for(let k=-3;k<=3;k++){const x=cx+k*rx/4;const h=ry*Math.sqrt(Math.max(0,1-(k/4)**2));g+=`<line x1="${x}" y1="${cy-h}" x2="${x}" y2="${cy+h}" stroke="#3d8bff" stroke-opacity=".45"/>`}
+  g+=`<ellipse cx="${cx-6}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#6aa8ff" stroke-opacity=".5" stroke-width="1.5"/>`;
+  for(const p of parts){
+    let x=((p.off+t*p.sp)%1);const py=cy-ry*.85+p.y*ry*1.7;
+    if(p.bad){const X=Math.min(x*cx*1.1,cx-rx*.9);const r=X>=cx-rx*.9?6:5;g+=`<circle cx="${X}" cy="${py}" r="${r}" fill="#ff4d6d"/>`;}
+    else if(x*1.6<1){g+=`<circle cx="${x*1.6*(cx-rx)}" cy="${py}" r="4" fill="#3d8bff"/>`;}
+    else{const u=(x*1.6-1)/0.6;g+=`<circle cx="${cx+rx*.6+u*(W-cx)}" cy="${cy+(py-cy)*.25*(1-u)}" r="3.5" fill="#fff"/>`;}
+  }
+  if(W>=520){
+    g+=`<text x="${cx-rx-14}" y="${cy-ry-6}" text-anchor="end" fill="#ff8aa0">Risques arrêtés</text>`;
+    g+=`<text x="${W-8}" y="${cy-ry*.35-10}" text-anchor="end" fill="#fff">Valeur livrée</text>`;
+  }
+  s.innerHTML=g;
+};
+const loop=n=>{draw(n);raf=requestAnimationFrame(loop)};
+const ro=new ResizeObserver(()=>draw(performance.now()));ro.observe(s);
+if(still)draw(t0+12000);else raf=requestAnimationFrame(loop);
+const b=document.getElementById('cpm');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('moise@thetamisaiconsulting.com');b.textContent='Copié'}catch(e){b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',2000)});
+}
+</script>
+</body>
+</html>
